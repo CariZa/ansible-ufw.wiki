@@ -38,3 +38,24 @@ Using ansible to automate the command:
       apt: name=ufw state=present
 
 Making use of the ansible module apt
+
+#### Step 2 Setting up the firewall
+
+Make sure the ufw service is active
+
+The linux command would be 
+
+    > ufw enable 
+
+Then the command line displays a request for a response:
+
+    Command may disrupt existing ssh connections. Proceed with operation (y|n)?
+
+Using ansible to automate the command and response using pexpect: 
+
+    - name: Enable firewall
+      expect:
+        command: ufw enable
+        responses:
+          y : "y"
+
