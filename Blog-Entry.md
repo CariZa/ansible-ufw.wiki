@@ -59,3 +59,23 @@ Using ansible to automate the command and response using pexpect:
         responses:
           y : "y"
 
+Next step is to make sure the IPV6 setting in the ufw configuration is set to yes. 
+
+In linux you would need to open up the file, and scroll to the line that declares IPV6 and update the value to yes. 
+
+Linux steps:
+
+    > sudo vi /etc/default/ufw
+    make sure IPV6=yes
+
+With ansible the step can be automated by running the following lineinfile module:
+
+    - name: Replace with IPV6=yes
+      lineinfile:
+        dest: /etc/default/ufw
+        regexp: ^IPV6=
+        line: IPV6=yes
+
+The above task looks for the line containing IPV6= and replaces it with IPV6=yes
+
+
