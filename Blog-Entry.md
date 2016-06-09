@@ -6,7 +6,7 @@ Using ansible and yml files to automate tasks. In this scenario we are automatin
 
 #### Step 1 Installing services
 
-**Setting up the environment for ansible. **
+**Setting up the environment for ansible**
 
 Make sure that pip is installed and pexpect.
 
@@ -24,7 +24,7 @@ Using ansible to automate those commands:
     - name: Install pexpect using pip
       pip: name=pexpect
 
-Running those same commands but in ansible using the ansible modules apt and pip.
+Making use of the ansible modules apt and pip
 
 **Now you can install ufw**
 
@@ -37,4 +37,4 @@ Using ansible to automate the command:
     - name: Install ufw
       apt: name=ufw state=present
 
-  
+Making use of the ansible module apt
