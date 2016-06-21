@@ -59,6 +59,23 @@ Using ansible to automate the command and response using pexpect:
         responses:
           y : "y"
 
+**Important task**
+
+The very first play you want to set up after activating the firewall is allowing ssh connections. 
+
+To do this use the "command" ansible module to run your command.
+
+The linux command would be 
+
+    > ufw allow ssh
+
+Using ansible we automate the command using the ansible "command" module: 
+
+    - name: Allow ssh
+      command: ufw allow ssh
+
+Note, if you do not allow ssh access to the server, you will be blocked by the firewall on the next attempt to run the ansible script.
+
 Next step is to make sure the IPV6 setting in the ufw configuration is set to yes. 
 
 In linux you would need to open up the file, and scroll to the line that declares IPV6 and update the value to yes. 
@@ -78,4 +95,23 @@ With ansible the step can be automated by running the following lineinfile modul
 
 The above task looks for the line containing IPV6= and replaces it with IPV6=yes
 
+Restart the firewall by disabling and enabling it
 
+Linux steps:
+
+    > ufw disable
+    > ufw enable
+
+Ansible tasks:
+
+    - name: Disable firewall
+      command: ufw disable
+
+    - name: Enable firewall
+      expect:
+        command: ufw enable
+        responses:
+          y : "y"
+
+
+#### Step 3 Adding security 
