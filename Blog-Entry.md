@@ -115,3 +115,71 @@ Ansible tasks:
 
 
 #### Step 3 Adding security 
+
+Add some basic security by blocking incoming connections and allowing outgoing connections
+
+Linux steps:
+
+    > sudo ufw default deny incoming
+    > sudo ufw default allow outgoing
+
+Ansible tasks:
+
+    - name: Deny incoming requests
+      command: ufw default deny incoming
+
+    - name: Allow outgoing requests
+      command: ufw default allow outgoing
+
+#### Final ansible playbook
+
+Your final ansible playbook should look like this:
+
+    ---
+    - name: Install pip
+      apt: name=python-pip state=present
+
+    - name: Install pexpect using pip
+      pip: name=pexpect
+
+    - name: Install ufw
+      apt: name=ufw state=present
+
+    - name: Enable firewall
+      expect:
+        command: ufw enable
+        responses:
+          y : "y"
+
+    - name: Allow ssh
+      # become: yes
+      # become_method: sudo
+      command: ufw allow ssh
+
+    - name: Replace with IPV6=yes
+      lineinfile:
+        dest: /etc/default/ufw
+        regexp: ^IPV6=
+        line: IPV6=yes
+
+    - name: Disable firewall
+      # become: yes
+      # become_method: sudo
+      command: ufw disable
+
+    - name: Enable firewall
+      expect:
+        command: ufw enable
+        responses:
+          y : "y"
+
+    - name: Deny incoming requests
+      # become: yes
+      # become_method: sudo
+      command: ufw default deny incoming
+
+    - name: Allow outgoing requests
+      # become: yes
+      # become_method: sudo
+      command: ufw default allow outgoing
+
