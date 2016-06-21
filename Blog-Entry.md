@@ -152,8 +152,6 @@ Your final ansible playbook should look like this:
           y : "y"
 
     - name: Allow ssh
-      # become: yes
-      # become_method: sudo
       command: ufw allow ssh
 
     - name: Replace with IPV6=yes
@@ -163,8 +161,6 @@ Your final ansible playbook should look like this:
         line: IPV6=yes
 
     - name: Disable firewall
-      # become: yes
-      # become_method: sudo
       command: ufw disable
 
     - name: Enable firewall
@@ -174,12 +170,8 @@ Your final ansible playbook should look like this:
           y : "y"
 
     - name: Deny incoming requests
-      # become: yes
-      # become_method: sudo
       command: ufw default deny incoming
 
     - name: Allow outgoing requests
-      # become: yes
-      # become_method: sudo
       command: ufw default allow outgoing
 
